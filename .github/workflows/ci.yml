@@ -1,0 +1,40 @@
+name: Test action
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: scripts/tests/test_install.sh
+      - run: scripts/tests/test_kit_action.sh
+      - name: Prepare a candidate executable
+        run: |
+          cat > "$RUNNER_TEMP/kit" <<'SCRIPT'
+          #!/usr/bin/env bash
+          set -eu
+          [[ $1 == prompt && ${!#} == 'Report candidate' ]]
+          printf 'candidate reply\nsession_id: fixture\n'
+          SCRIPT
+          chmod +x "$RUNNER_TEMP/kit"
+      - name: Run the local executable instead of resolving a release
+        id: candidate
+        uses: ./
+        env:
+          GEMINI_API_KEY: fixture
+        with:
+          kit-path: ${{ runner.temp }}/kit
+          version: must-not-install
+          provider: gemini
+          model: fixture
+          prompt: Report candidate
+      - name: Check both response outputs
+        env:
+          RESPONSE: ${{ steps.candidate.outputs.response }}
+          RESPONSE_FILE: ${{ steps.candidate.outputs.response-file }}
+        run: |
+          test "$RESPONSE" = 'candidate reply'
+          test "$(cat "$RESPONSE_FILE")" = 'candidate reply'
