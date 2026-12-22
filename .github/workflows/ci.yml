@@ -17,6 +17,7 @@ jobs:
           #!/usr/bin/env bash
           set -eu
           [[ $1 == prompt && ${!#} == 'Report candidate' ]]
+          [[ $8 == --reasoning-effort && $9 == medium && ${10} == -- ]]
           printf 'candidate reply\nsession_id: fixture\n'
           SCRIPT
           chmod +x "$RUNNER_TEMP/kit"
@@ -30,6 +31,7 @@ jobs:
           version: must-not-install
           provider: gemini
           model: fixture
+          reasoning-effort: medium
           prompt: Report candidate
       - name: Check both response outputs
         env:

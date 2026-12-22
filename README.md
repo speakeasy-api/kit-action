@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: speakeasy-api/kit-action@v1.0.0
+      - uses: speakeasy-api/kit-action@v1.1.0
         id: kit
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -38,6 +38,7 @@ jobs:
 Kit can run commands and edit files with the job's access. Use trusted checkouts and prompts. For short answers, pass `steps.kit.outputs.response` through `env`. For large answers or unknown lengths, read `response-file` later in the same job to avoid environment size limits. Both omit the session ID. The step fails if Kit exits unsuccessfully or returns an empty answer.
 
 - **Provider:** Use `anthropic` with `ANTHROPIC_API_KEY`, `gemini` with `GEMINI_API_KEY`, or `openrouter` with `OPENROUTER_API_KEY`. Choose a model for that provider.
+- **Reasoning effort:** Set `reasoning-effort: medium` or another value your model supports. The action passes it to `kit prompt --reasoning-effort`. Omit the input to keep the CLI default.
 - **Speakeasy OIDC:** Configure your workload to trust the GitHub job, grant `id-token: write`, and select `speakeasy`. Set `SPEAKEASY_WORKLOAD_ISSUER` (also the OIDC audience), `SPEAKEASY_INFERENCE_URL` (chat completions endpoint), and `SPEAKEASY_PROJECT_ID` (UUID) in the step's `env`. The runner needs `jq` and `curl`.
 - **Project:** Set `root` for a subdirectory and `mcp-config` for an MCP JSON file. Both paths resolve from the workspace. Each invocation uses a temporary home.
 
@@ -48,7 +49,7 @@ The action revision and the [Kit CLI](https://github.com/speakeasy-api/kit/relea
 To test a build from your workflow, pass the path to its executable. This skips release lookup and installation, even when `version` is set. A missing or non-executable file fails the step. Use an absolute path or a path relative to the workspace.
 
 ```yaml
-- uses: speakeasy-api/kit-action@v1.0.0
+- uses: speakeasy-api/kit-action@v1.1.0
   env:
     GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   with:
@@ -65,7 +66,7 @@ Grant the job `contents: read` and `id-token: write`. Configure the authorizatio
 For example, use Gemini for inference and GitHub OIDC for an MCP server:
 
 ```yaml
-- uses: speakeasy-api/kit-action@v1.0.0
+- uses: speakeasy-api/kit-action@v1.1.0
   env:
     GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     SPEAKEASY_WORKLOAD_ISSUER: ${{ vars.SPEAKEASY_WORKLOAD_ISSUER }}

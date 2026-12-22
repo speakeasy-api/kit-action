@@ -13,6 +13,8 @@ inputs:
   model:
     description: Model identifier for the selected provider.
     required: true
+  reasoning-effort:
+    description: Optional reasoning effort supported by the selected model. Omit to keep the Kit CLI default.
   version:
     description: Kit release tag to install, or latest.
     default: latest
@@ -41,6 +43,7 @@ runs:
         KIT_PROMPT: ${{ inputs.prompt }}
         KIT_PROVIDER: ${{ inputs.provider }}
         KIT_MODEL: ${{ inputs.model }}
+        KIT_REASONING_EFFORT: ${{ inputs.reasoning-effort }}
         KIT_INSTALL_TOKEN: ${{ !inputs.kit-path && inputs.version == 'latest' && github.token || '' }}
         KIT_VERSION: ${{ inputs.version }}
         KIT_BINARY: ${{ inputs.kit-path }}

@@ -149,6 +149,9 @@ def main():
             )
 
         args = [binary, "prompt", "--root", root, "--provider", provider, "--model", model]
+        effort = os.getenv("KIT_REASONING_EFFORT")
+        if effort:
+            args.extend(["--reasoning-effort", effort])
         if mcp_config:
             args.extend(["--mcp-config", mcp_config])
         env = dict(os.environ, HOME=directory)

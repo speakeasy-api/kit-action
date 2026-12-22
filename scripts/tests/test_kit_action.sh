@@ -4,7 +4,7 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cd "$work"
-unset KIT_MCP_SERVERS
+unset KIT_MCP_SERVERS KIT_REASONING_EFFORT
 export KIT_INSTALL_TOKEN=fixture
 export RUNNER_TEMP="$work" GITHUB_OUTPUT="$work/outputs" KIT_BINARY="$work/mock kit"
 export KIT_PROJECT_ROOT='project dir' KIT_MCP_CONFIG='my config.json'
